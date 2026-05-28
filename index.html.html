@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mgr. et Mgr. Martina Salamonová – Vztahový poradce</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sun-50: #FFFBF0;
+    --sun-100: #FFF3CC;
+    --sun-200: #FFE080;
+    --sun-300: #FFD040;
+    --sun-400: #FFBA08;
+    --sun-500: #F59E0B;
+    --sun-600: #D97706;
+    --sun-700: #B45309;
+    --orange-400: #FB923C;
+    --orange-500: #F97316;
+    --orange-600: #EA580C;
+    --orange-700: #C2410C;
+    --warm-dark: #1C1208;
+    --warm-mid: #4A3728;
+    --warm-text: #3D2B1F;
+    --white: #FFFFFF;
+    --cream: #FFFDF7;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--warm-text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,253,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,186,8,0.2);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--warm-dark);
+    line-height: 1.2;
+  }
+  .nav-logo span { color: var(--sun-500); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 14px; font-weight: 400;
+    color: var(--warm-mid); letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange-600); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--sun-400), var(--orange-500));
+    color: white; border: none; padding: 10px 22px;
+    border-radius: 50px; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    position: relative; min-height: 92vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse 120% 80% at 80% 50%, #FFF3CC 0%, #FFFDF7 60%);
+    padding: 6rem 2rem 4rem;
+  }
+  .hero-sun {
+    position: absolute; right: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFE080 0%, #FFBA08 35%, #F97316 65%, rgba(249,115,22,0) 100%);
+    opacity: 0.35;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-rays {
+    position: absolute; right: 100px; top: 50%;
+    transform: translateY(-50%);
+    width: 300px; height: 300px;
+    opacity: 0.15;
+    animation: spin 40s linear infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.35; transform:translateY(-50%) scale(1);} 50%{opacity:0.5; transform:translateY(-50%) scale(1.06);} }
+  @keyframes spin { from{transform:translateY(-50%) rotate(0deg);} to{transform:translateY(-50%) rotate(360deg);} }
+
+  .hero-content { position: relative; z-index: 2; max-width: 640px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,186,8,0.15); border: 1px solid rgba(255,186,8,0.35);
+    color: var(--sun-700); font-size: 13px; font-weight: 500;
+    padding: 6px 16px; border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sun-500); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--warm-dark);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange-600); }
+  .hero-sub {
+    font-size: 1.1rem; line-height: 1.65; color: var(--warm-mid);
+    margin-bottom: 1rem; font-weight: 300;
+  }
+  .hero-tagline {
+    font-size: 0.95rem; color: var(--sun-700);
+    margin-bottom: 2.5rem; font-weight: 500;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--sun-400), var(--orange-500));
+    color: white; border: none; padding: 14px 30px;
+    border-radius: 50px; font-size: 15px; font-weight: 500;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.35); }
+  .btn-outline {
+    background: transparent; color: var(--warm-dark);
+    border: 1.5px solid rgba(60,40,28,0.25); padding: 14px 30px;
+    border-radius: 50px; font-size: 15px; font-weight: 400;
+    cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--orange-500); background: rgba(255,186,8,0.08); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem; border-top: 1px solid rgba(255,186,8,0.2);
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--orange-600); }
+  .stat-label { font-size: 13px; color: var(--warm-mid); margin-top: 2px; }
+
+  /* SECTION SHARED */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--orange-600);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; color: var(--warm-dark);
+    line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-desc { font-size: 1rem; color: var(--warm-mid); line-height: 1.7; max-width: 520px; }
+
+  /* SERVICES */
+  .services-bg { background: var(--white); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; gap: 2rem; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;
+  }
+  .service-card {
+    background: var(--cream);
+    border: 1px solid rgba(255,186,8,0.15);
+    border-radius: 20px; padding: 2rem;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sun-400), var(--orange-500));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(255,186,8,0.15); border-color: rgba(255,186,8,0.35); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--sun-100), var(--sun-200));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 1.25rem;
+  }
+  .service-card h3 { font-size: 17px; font-weight: 500; color: var(--warm-dark); margin-bottom: 0.6rem; }
+  .service-card p { font-size: 14px; color: var(--warm-mid); line-height: 1.6; }
+
+  /* ABOUT */
+  .about-bg { background: linear-gradient(160deg, var(--sun-50) 0%, var(--cream) 100%); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img-box {
+    background: linear-gradient(135deg, var(--sun-200), var(--orange-400));
+    border-radius: 28px; aspect-ratio: 4/5;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-img-inner { font-size: 80px; opacity: 0.4; }
+  .about-badge-float {
+    position: absolute; bottom: -20px; right: -20px;
+    background: white; border-radius: 16px; padding: 1rem 1.25rem;
+    box-shadow: 0 4px 20px rgba(249,115,22,0.2);
+    border: 1px solid rgba(255,186,8,0.2);
+  }
+  .about-badge-float .num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--orange-600); }
+  .about-badge-float .lbl { font-size: 12px; color: var(--warm-mid); }
+  .about-content .section-desc { max-width: 100%; margin-bottom: 1.25rem; }
+  .about-degrees { display: flex; flex-direction: column; gap: 0.75rem; margin: 2rem 0; }
+  .degree-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: var(--warm-mid);
+  }
+  .degree-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sun-400); flex-shrink: 0; }
+
+  /* CONSULTATION */
+  .consult-bg { background: var(--white); }
+  .consult-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .consult-card {
+    background: var(--cream);
+    border: 1px solid rgba(255,186,8,0.2);
+    border-radius: 24px; padding: 2.5rem;
+    transition: transform 0.25s;
+  }
+  .consult-card:hover { transform: translateY(-3px); }
+  .consult-card.featured {
+    background: linear-gradient(145deg, var(--sun-400), var(--orange-500));
+    border-color: transparent;
+    color: white;
+  }
+  .consult-card.featured h3,
+  .consult-card.featured p,
+  .consult-card.featured .consult-label { color: rgba(255,255,255,0.9); }
+  .consult-label { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-600); margin-bottom: 1rem; }
+  .consult-card h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--warm-dark); margin-bottom: 0.75rem; }
+  .consult-card p { font-size: 14px; color: var(--warm-mid); line-height: 1.7; }
+
+  /* LOCATION */
+  .location-bg { background: linear-gradient(160deg, var(--sun-50) 0%, var(--cream) 100%); }
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .location-info h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--warm-dark); margin-bottom: 1.5rem; }
+  .location-detail {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 1.25rem; font-size: 15px; color: var(--warm-mid);
+    line-height: 1.5;
+  }
+  .location-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .map-placeholder {
+    background: linear-gradient(135deg, var(--sun-100), var(--sun-200));
+    border-radius: 20px; height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; border: 1px solid rgba(255,186,8,0.3);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--warm-dark); color: rgba(255,255,255,0.7);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; max-width: 1080px; margin: 0 auto 3rem; }
+  .footer-brand .nav-logo { color: white; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 14px; line-height: 1.6; }
+  .footer-col h4 { color: white; font-size: 14px; font-weight: 500; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.6rem; }
+  .footer-col a { text-decoration: none; color: rgba(255,255,255,0.6); font-size: 14px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--sun-400); }
+  .footer-bottom { max-width: 1080px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; text-align: center; }
+
+  @media (max-width: 768px) {
+    .about-grid, .consult-grid, .location-grid, .footer-grid { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mgr. et Mgr. Martina<br><span>Salamonová</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Domů</a></li>
+    <li><a href="#">Kdo jsem</a></li>
+    <li><a href="#">Pro klienty</a></li>
+    <li><a href="#">Pro odborníky</a></li>
+    <li><a href="#">Kontakt a ceník</a></li>
+  </ul>
+  <button class="nav-cta">Objednat se →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-sun"></div>
+  <svg class="hero-rays" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#FFBA08" stroke-width="2">
+      <line x1="150" y1="10" x2="150" y2="290"/>
+      <line x1="10" y1="150" x2="290" y2="150"/>
+      <line x1="50" y1="50" x2="250" y2="250"/>
+      <line x1="250" y1="50" x2="50" y2="250"/>
+      <line x1="10" y1="100" x2="290" y2="200"/>
+      <line x1="100" y1="10" x2="200" y2="290"/>
+      <line x1="290" y1="100" x2="10" y2="200"/>
+      <line x1="200" y1="10" x2="100" y2="290"/>
+    </g>
+  </svg>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span> Praha 1 – Národní třída</div>
+      <h1>Spokojenost ve vztahu<br>i <em>v životě</em></h1>
+      <p class="hero-sub">Individuální, párová a rodinná terapie & psychologické poradenství. Přicházejí ke mně jednotlivci, páry i celé rodiny.</p>
+      <p class="hero-tagline">Pojďme na tom pracovat společně</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary">Objednat se online ☀</a>
+        <a href="#" class="btn-outline">Zjistit více</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">let zkušeností</div>
+        </div>
+        <div>
+          <div class="stat-num">2×</div>
+          <div class="stat-label">magisterský titul</div>
+        </div>
+        <div>
+          <div class="stat-num">Praha 1</div>
+          <div class="stat-label">& online</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-bg">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-eyebrow">Oblasti péče</div>
+        <h2 class="section-title">S čím Vám mohu pomoci</h2>
+      </div>
+      <p class="section-desc">Společně pracujeme na řešení – ať přicházíte sami, s partnerem nebo celou rodinou.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌱</div>
+        <h3>Individuální terapie</h3>
+        <p>Rozvíjet se a posouvat na cestě osobního rozvoje směrem k radostnému a naplněnému životu.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💛</div>
+        <h3>Párová terapie</h3>
+        <p>Zažehnat krizi, vymanit se z kruhu a začít žít spokojený vztah.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Rodinná terapie</h3>
+        <p>Vyřešit a vykomunikovat obtíže, zvládnout komunikaci mezi členy rodiny, urovnat spory.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌤</div>
+        <h3>Rozvody a rozchody</h3>
+        <p>Zvládnout rozvod, minimalizovat dopad na dítě a nastavit si nový, fungující život.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Děti a dospívající 14–18 let</h3>
+        <p>Zvládnout náročné životní situace, fungovat lépe v kolektivu, zlepšit postoj k sobě.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧩</div>
+        <h3>Aspergerův syndrom</h3>
+        <p>Vyznat se ve svých emocích, zvládnout fungovat v kolektivu a v partnerských vztazích.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-bg">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-box">
+          <div class="about-img-inner">☀️</div>
+        </div>
+        <div class="about-badge-float">
+          <div class="num">Mgr. et Mgr.</div>
+          <div class="lbl">Dvojí magisterský titul</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-eyebrow">Kdo jsem</div>
+        <h2 class="section-title">Martina Salamonová</h2>
+        <p class="section-desc">Specialistka na vztahové problémy, komunikaci a řešení problémů ve vztazích.</p>
+        <div class="about-degrees">
+          <div class="degree-item"><span class="degree-dot"></span> Absolventka Ostravské Univerzity</div>
+          <div class="degree-item"><span class="degree-dot"></span> Absolventka Univerzity Palackého v Olomouci</div>
+          <div class="degree-item"><span class="degree-dot"></span> Diplomovaná psycholožka a mediátorka</div>
+          <div class="degree-item"><span class="degree-dot"></span> Poradkyně a rodinná terapeutka</div>
+          <div class="degree-item"><span class="degree-dot"></span> Specializace na spokojené vztahy</div>
+        </div>
+        <a href="#" class="btn-primary">Přečíst více o mně →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTATION -->
+<section class="consult-bg">
+  <div class="container">
+    <div class="section-eyebrow">Forma konzultace</div>
+    <h2 class="section-title" style="margin-bottom: 2.5rem;">Osobní konzultace (Praha 1)</h2>
+    <div class="consult-grid">
+      <div class="consult-card featured">
+        <div class="consult-label">Doporučeno</div>
+        <h3>Osobní schůzky</h3>
+        <p>Proberme to osobně. Čím dříve začneme, tím dříve se to zlepší. Setkáme se v příjemném prostředí v centru Prahy.</p>
+      </div>
+      <div class="consult-card">
+        <div class="consult-label">Flexibilní možnost</div>
+        <h3>Online terapie</h3>
+        <p>Ušetříte čas strávený cestou, žádná karanténa Vás nemůže omezit. Stejná kvalita péče z pohodlí domova.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-bg">
+  <div class="container">
+    <div class="location-grid">
+      <div class="location-info">
+        <div class="section-eyebrow">Kde mě najdete</div>
+        <h3>Praha 1</h3>
+        <div class="location-detail">
+          <span class="location-icon">📍</span>
+          <span>Národní 60/28, Praha 1 Nové Město</span>
+        </div>
+        <div class="location-detail">
+          <span class="location-icon">🚇</span>
+          <span>5 minut pěší chůze od stanice metra Národní třída</span>
+        </div>
+        <div class="location-detail">
+          <span class="location-icon">🏢</span>
+          <span>Kancelář se nachází v 1. patře s výtahem</span>
+        </div>
+        <div style="margin-top: 2rem;">
+          <a href="#" class="btn-primary">Kontakt a ceník →</a>
+        </div>
+      </div>
+      <div class="map-placeholder">🗺️</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Mgr. et Mgr. Martina <span>Salamonová</span></div>
+      <p>Psycholog a mediátor působící v Praze. Zaměřuje se na párovou terapii, rodinnou terapii a psychologické poradenství.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigace</h4>
+      <ul>
+        <li><a href="#">Domů</a></li>
+        <li><a href="#">Kdo jsem</a></li>
+        <li><a href="#">Pro klienty</a></li>
+        <li><a href="#">Pro odborníky</a></li>
+        <li><a href="#">Kontakt a ceník</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Terapie</h4>
+      <ul>
+        <li><a href="#">Párová terapie Praha</a></li>
+        <li><a href="#">Vztahová terapie Praha</a></li>
+        <li><a href="#">Rodinná terapie Praha</a></li>
+        <li><a href="#">Terapie Asperger Praha</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2024 Mgr. et Mgr. Martina Salamonová · Praha 1, Národní 60/28
+  </div>
+</footer>
+
+</body>
+</html>
